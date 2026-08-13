@@ -1,0 +1,12 @@
+# Python Backend
+venv/
+__pycache__/
+*.pyc
+disaster_relief.db
+
+# Frontend (Next.js)
+frontend/node_modules/
+frontend/.next/
+
+# Environment Variables
+.env
