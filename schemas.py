@@ -37,3 +37,35 @@ class ReportResponseSchema(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+# ── Mesh Peer Sync ──────────────────────────
+class PeerSchema(BaseModel):
+    peer_id: str
+    display_name: Optional[str] = None
+    latitude: float
+    longitude: float
+    last_seen: datetime
+
+class MeshSyncRequest(BaseModel):
+    reporting_device_id: str
+    synced_at: datetime
+    peers: List[PeerSchema]
+
+class PeerResponseSchema(BaseModel):
+    id: str
+    peer_id: str
+    display_name: Optional[str]
+    latitude: float
+    longitude: float
+    last_seen: datetime
+    reporting_device_id: str
+    synced_at: datetime
+
+    class Config:
+        from_attributes = True
+
+class MeshSyncResponse(BaseModel):
+    status: str
+    upserted: int
+    peers: List[PeerResponseSchema]

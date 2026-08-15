@@ -45,3 +45,18 @@ class IncidentReport(Base):
     
     status = Column(String(30), default="UNASSIGNED")
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class MeshPeer(Base):
+    __tablename__ = "mesh_peers"
+
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    peer_id = Column(String(100), nullable=False, unique=True, index=True)
+    display_name = Column(String(200), nullable=True)
+    latitude = Column(Float, nullable=False)
+    longitude = Column(Float, nullable=False)
+    last_seen = Column(DateTime, nullable=False)
+    reporting_device_id = Column(String(100), nullable=False, index=True)
+    synced_at = Column(DateTime, nullable=False)
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
